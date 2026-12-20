@@ -1,5 +1,12 @@
 
-import { Upload, FileText, X, AlertCircle } from "lucide-react";
+import {
+  UploadCloud,
+  FileText,
+  X,
+  AlertCircle,
+  FileCheck2,
+} from "lucide-react";
+
 import { useRef, useState } from "react";
 
 function ResumeUpload({ file, setFile }) {
@@ -39,25 +46,40 @@ function ResumeUpload({ file, setFile }) {
   };
 
   return (
-    <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-      <h2 className="text-lg font-semibold text-gray-800 mb-2">
-        Upload Your Resume
-      </h2>
+    <div className="rounded-2xl border border-violet-100 bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-violet-100/50">
 
-      <p className="text-sm text-gray-500 mb-5">
-        Upload your resume to analyze your skills and experience.
-      </p>
+      <div className="mb-5 flex items-center gap-3">
+        <div className="rounded-xl bg-violet-100 p-3 text-violet-700">
+          <UploadCloud size={23} />
+        </div>
 
-      <label className="border-2 border-dashed border-indigo-300 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-indigo-50 transition">
-        <Upload size={35} className="text-indigo-600 mb-3" />
+        <div>
+          <h2 className="font-bold text-slate-900">
+            Upload Your Resume
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Upload your PDF to get started
+          </p>
+        </div>
+      </div>
 
-        <p className="font-medium text-gray-700">
+      <label className="group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-violet-200 bg-violet-50/50 px-5 py-10 text-center transition-all duration-300 hover:border-violet-400 hover:bg-violet-50">
+
+        <div className="mb-4 rounded-2xl bg-white p-4 text-violet-600 shadow-sm transition-transform duration-300 group-hover:-translate-y-1">
+          <UploadCloud size={32} />
+        </div>
+
+        <p className="font-semibold text-slate-800">
           Click to upload your resume
         </p>
 
-        <p className="text-xs text-gray-400 mt-2">
-          PDF format (Maximum 5 MB)
+        <p className="mt-2 text-sm text-slate-500">
+          Select a PDF file from your device
         </p>
+
+        <span className="mt-4 rounded-full bg-white px-4 py-2 text-xs font-medium text-violet-700 shadow-sm">
+          PDF only · Maximum 5 MB
+        </span>
 
         <input
           ref={fileRef}
@@ -69,24 +91,27 @@ function ResumeUpload({ file, setFile }) {
       </label>
 
       {error && (
-        <div className="mt-3 flex items-center gap-2 text-sm text-red-600">
-          <AlertCircle size={16} />
+        <div className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 p-3 text-sm text-red-600">
+          <AlertCircle size={17} />
           <p>{error}</p>
         </div>
       )}
 
       {file && (
-        <div className="mt-4 flex items-center justify-between gap-3 bg-gray-50 p-3 rounded-lg">
-          <div className="flex items-center gap-3 min-w-0">
-            <FileText className="text-indigo-600 shrink-0" />
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="rounded-xl bg-white p-3 text-emerald-600">
+              <FileCheck2 size={22} />
+            </div>
 
             <div className="min-w-0">
-              <p className="text-sm font-medium text-gray-800 truncate">
+              <p className="truncate text-sm font-semibold text-slate-800">
                 {file.name}
               </p>
 
-              <p className="text-xs text-gray-500">
-                {(file.size / 1024).toFixed(1)} KB
+              <p className="mt-1 text-xs text-emerald-700">
+                {(file.size / 1024).toFixed(1)} KB · PDF uploaded
               </p>
             </div>
           </div>
@@ -94,15 +119,17 @@ function ResumeUpload({ file, setFile }) {
           <button
             type="button"
             onClick={handleRemove}
-            className="text-gray-500 hover:text-red-600"
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600"
             aria-label="Remove resume"
           >
-            <X size={18} />
+            <X size={19} />
           </button>
+
         </div>
       )}
     </div>
   );
 }
+
 
 export default ResumeUpload;
